@@ -30,7 +30,7 @@ jobs:
             export UV_PROJECT_ENVIRONMENT="${pythonLocation}"
             uv sync --frozen
       - name: Connect Tailscale
-        uses: tailscale/github-action@v2
+        uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
@@ -40,7 +40,7 @@ jobs:
         uses: pulumi/actions@v6
         with:
           command: up
-          stack-name: prod
+          stack-name: TylerHillery/pypacktrends/prod
           work-dir: ./infra
           comment-on-summary: true
           color: always
